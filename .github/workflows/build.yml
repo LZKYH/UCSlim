@@ -74,7 +74,12 @@ jobs:
 
       - name: Verify APK
         run: |
-          APK=app/build/outputs/apk/release/app-release.apk
+          # 未配置签名时 AGP 输出 app-release-unsigned.apk，配置签名时输出 app-release.apk
+          BUILT_APK="$(find app/build/outputs/apk -type f -name '*.apk' | head -n 1)"
+          test -f "$BUILT_APK"
+          APK="$RUNNER_TEMP/UCSlim-v2.4.0.apk"
+          cp "$BUILT_APK" "$APK"
+          echo "Built APK: $BUILT_APK"
           "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging "$APK" | head -n 5
           sha256sum "$APK"
           if [ -f "$RUNNER_TEMP/ucslim.jks" ]; then
@@ -85,7 +90,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: UCSlim-apk
-          path: app/build/outputs/apk/release/app-release.apk
+          path: ${{ runner.temp }}/UCSlim-v2.4.0.apk
 
       - name: Create GitHub Release draft on tag
         if: startsWith(github.ref, 'refs/tags/v')
@@ -93,4 +98,4 @@ jobs:
         with:
           draft: true
           generate_release_notes: true
-          files: app/build/outputs/apk/release/app-release.apk
+          files: ${{ runner.temp }}/UCSlim-v2.4.0.apk
