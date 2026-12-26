@@ -1,0 +1,27 @@
+# Gradle / Android
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Rust / NDK
+rustCore/target/
+rustCore/.cargo/config.toml
+
+# 签名与密钥（永不入库）
+*.jks
+*.keystore
+*.p12
+*.pem
+signing.properties
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+*.log

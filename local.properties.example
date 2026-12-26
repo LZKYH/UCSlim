@@ -1,0 +1,8 @@
+# 复制本文件为 local.properties，并按本机路径填写（该文件已加入 .gitignore，不会提交）
+sdk.dir=C\:\\Users\\LZK\\AppData\\Local\\Android\\Sdk
+
+# 可选：发布签名。不填写时仍可构建，但产出为未签名 APK，不能用于 LSPosed 正式安装。
+ucslim.keystore.path=D:/path/to/your/release.jks
+ucslim.keystore.password=YOUR_STORE_PASSWORD
+ucslim.key.alias=YOUR_KEY_ALIAS
+ucslim.key.password=YOUR_KEY_PASSWORD

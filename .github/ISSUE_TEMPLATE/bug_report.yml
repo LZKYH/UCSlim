@@ -1,0 +1,90 @@
+name: 问题反馈 / Bug Report
+description: 反馈功能失效、闪退或适配问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请尽量填写完整信息，便于定位是配置、注入框架还是 UC 版本变化导致的问题。
+        提交前请确认已阅读 [README](../../README.md) 的常见问题。
+
+  - type: input
+    id: ucslim_version
+    attributes:
+      label: UCSlim 版本
+      placeholder: "例如 2.4.0"
+    validations:
+      required: true
+
+  - type: input
+    id: uc_version
+    attributes:
+      label: 国内版 UC 浏览器版本（com.UCMobile）
+      placeholder: "例如 19.3.8.1574"
+    validations:
+      required: true
+
+  - type: input
+    id: framework
+    attributes:
+      label: 注入框架与版本
+      placeholder: "LSPosed 1.9.2 / LSPatch / NPatch"
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: 设备与 Android 版本
+      placeholder: "例如 Pixel 8 / Android 15"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: feature
+    attributes:
+      label: 失效功能
+      options:
+        - 去广告
+        - 简洁主页
+        - 隐藏导航栏「短剧」
+        - 极简「我的」页
+        - 设置页 / 设置同步
+        - 搜索引擎同步
+        - 官方图标加载
+        - 主题跟随
+        - 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤与预期行为
+      placeholder: |
+        1. 打开 UC ...
+        2. 进入 ...
+        实际：...
+        预期：...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: logcat（标签 UCSlim，请脱敏）
+      render: text
+      placeholder: "adb logcat -d | grep UCSlim"
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 已确认
+      options:
+        - label: 已确认使用的是国内版 UC 浏览器（com.UCMobile），非国际版 / 海外版
+          required: true
+        - label: 已强制停止 UC 浏览器后重试
+          required: true
+        - label: 已确认 LSPosed 中启用了 UCSlim 并勾选了 com.UCMobile 作用域
+          required: false

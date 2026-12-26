@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.UCSlim" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">#FF6A00</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#FFE8D6</item>
+        <item name="colorOnPrimaryContainer">#5C2500</item>
+        <item name="android:statusBarColor">#FFFFFF</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">#F6F7F9</item>
+    </style>
+</resources>
