@@ -92,10 +92,3 @@ jobs:
           name: UCSlim-apk
           path: ${{ runner.temp }}/UCSlim-v2.4.0.apk
 
-      - name: Create GitHub Release draft on tag
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        with:
-          draft: true
-          generate_release_notes: true
-          files: ${{ runner.temp }}/UCSlim-v2.4.0.apk
