@@ -48,8 +48,15 @@ jobs:
           fi
           test -x "$SDKMANAGER"
           echo "Using sdkmanager: $SDKMANAGER"
-          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
-          yes | "$SDKMANAGER" "platform-tools" "platforms;android-37" "build-tools;36.0.0"
+          yes | "$SDKMANAGER" --channel=3 --licenses > /dev/null 2>&1 || true
+          yes | "$SDKMANAGER" "platform-tools" "build-tools;36.0.0"
+          # API 37 (Android 17) 平台在 Canary 渠道，规范包名为 platforms;android-37.0
+          yes | "$SDKMANAGER" --channel=3 "platforms;android-37.0"
+          # AGP compileSdk=37 按整数目录查找，如缺失则建立 android-37 别名
+          if [ ! -d "$SDK_ROOT/platforms/android-37" ] && [ -d "$SDK_ROOT/platforms/android-37.0" ]; then
+            ln -s "$SDK_ROOT/platforms/android-37.0" "$SDK_ROOT/platforms/android-37"
+          fi
+          ls -d "$SDK_ROOT/platforms/android-37" "$SDK_ROOT/build-tools/36.0.0"
 
       - name: Prepare local.properties
         run: |
